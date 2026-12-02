@@ -1,0 +1,345 @@
+/* colors and sizes used across the page */
+:root {
+  --bg: #eef2f7;
+  --card: #ffffff;
+  --text: #1f2933;
+  --muted: #616e7c;
+  --primary: #2563eb;
+  --primary-dark: #1d4ed8;
+  --border: #d9e2ec;
+  --error-bg: #fdecea;
+  --error-text: #b42318;
+  --info-bg: #e8f0fe;
+  --info-text: #1e40af;
+  --radius: 14px;
+}
+
+/* simple reset so sizes behave predictably */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* base page font and background */
+body {
+  margin: 0;
+  font-family: "Vazirmatn", Tahoma, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* buttons and inputs don't inherit the font by default */
+button,
+input {
+  font: inherit;
+}
+
+/* centered page column */
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+}
+
+/* title row with the unit button */
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.top h1 {
+  margin: 0;
+  font-size: 1.8rem;
+}
+
+/* °C / °F switch */
+.unit-toggle {
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--text);
+  padding: 6px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.unit-toggle:hover {
+  border-color: var(--primary);
+}
+
+/* search box and button side by side */
+.search-form {
+  display: flex;
+  gap: 8px;
+}
+
+.search-form input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--card);
+}
+
+.search-form input:focus {
+  outline: 2px solid var(--primary);
+  outline-offset: 1px;
+}
+
+.search-form button {
+  padding: 10px 22px;
+  border: none;
+  border-radius: 10px;
+  background: var(--primary);
+  color: #fff;
+  cursor: pointer;
+}
+
+.search-form button:hover {
+  background: var(--primary-dark);
+}
+
+/* greyed out while a request is running */
+.search-form button:disabled {
+  background: #9aa5b1;
+  cursor: wait;
+}
+
+/* recent cities row */
+.recent {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.recent-title {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.recent-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.recent-list button {
+  border: 1px solid var(--border);
+  background: var(--card);
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.recent-list button:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+/* message box, blue for info and red for errors */
+.message {
+  margin-top: 16px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: var(--info-bg);
+  color: var(--info-text);
+}
+
+.message.error {
+  background: var(--error-bg);
+  color: var(--error-text);
+}
+
+/* list of matching cities */
+.results {
+  margin-top: 16px;
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 16px;
+}
+
+.results h2 {
+  margin: 0 0 8px;
+  font-size: 1.1rem;
+}
+
+.results-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.results-list button {
+  width: 100%;
+  text-align: right;
+  padding: 10px 12px;
+  margin-bottom: 6px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #f8fafc;
+  cursor: pointer;
+}
+
+.results-list button:hover {
+  border-color: var(--primary);
+  background: var(--info-bg);
+}
+
+/* small grey part (province, country) of each result */
+.results-list small {
+  color: var(--muted);
+  margin-right: 6px;
+}
+
+/* main weather card, the background comes from .day / .night */
+.current {
+  margin-top: 20px;
+  padding: 24px;
+  border-radius: var(--radius);
+  color: #fff;
+}
+
+.current.day {
+  background: linear-gradient(135deg, #4facfe, #8fd3fe);
+}
+
+.current.night {
+  background: linear-gradient(135deg, #1e1b4b, #3b3f8f);
+}
+
+.current-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.current-head h2 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.current-desc {
+  margin: 4px 0 0;
+  font-size: 1.1rem;
+}
+
+.current-icon {
+  font-size: 4rem;
+  line-height: 1;
+}
+
+/* big temperature number */
+.current-temp {
+  font-size: 3rem;
+  font-weight: 700;
+  margin: 12px 0;
+  direction: ltr;
+  text-align: right;
+}
+
+.current-details {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+}
+
+/* keep numbers + units like "6.4 km/h" readable in rtl */
+.current-details .ltr {
+  unicode-bidi: isolate;
+  direction: ltr;
+  display: inline-block;
+}
+
+/* "from cache" / "old data" note under the card */
+.data-note {
+  margin: 14px 0 0;
+  font-size: 0.85rem;
+  opacity: 0.9;
+}
+
+.data-note:empty {
+  display: none;
+}
+
+/* seven forecast cards in one row */
+.forecast {
+  margin-top: 16px;
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 10px;
+}
+
+.day-card {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 14px 8px;
+  text-align: center;
+  min-width: 0;
+}
+
+.day-name {
+  margin: 0;
+  font-weight: 700;
+}
+
+.day-icon {
+  font-size: 2rem;
+  margin: 6px 0;
+}
+
+.day-temps {
+  margin: 0;
+  direction: ltr;
+}
+
+.day-temps .min {
+  color: var(--muted);
+}
+
+.day-rain {
+  margin: 4px 0 0;
+  font-size: 0.85rem;
+  color: var(--primary);
+}
+
+/* phones: cards go under each other */
+@media (max-width: 599px) {
+  .forecast {
+    grid-template-columns: 1fr;
+  }
+
+  .day-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 14px;
+    text-align: right;
+  }
+
+  .day-icon {
+    margin: 0;
+    font-size: 1.6rem;
+  }
+
+  .current-temp {
+    font-size: 2.4rem;
+  }
+
+  .search-form button {
+    padding: 10px 14px;
+  }
+}
